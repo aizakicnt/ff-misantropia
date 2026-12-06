@@ -55,7 +55,7 @@ public class OverlayService extends Service {
         wireControls();
         
         try {
-            CheatBridge.registerCanvas(espCanvas);
+            //CheatBridge.registerCanvas(espCanvas);
         } catch (Throwable t) {
             t.printStackTrace();
         }
@@ -125,7 +125,7 @@ public class OverlayService extends Service {
             int pid = findTargetPid();
             if (pid > 0) CheatBridge.start("com.dts.freefireth", pid);
         });
-        btnStop.setOnClickListener(v -> { CheatBridge.stop(); RootShell.release(); });
+        btnStop.setOnClickListener(v -> { //CheatBridge.stop(); RootShell.release(); });
         btnMin.setOnClickListener(v -> body.setVisibility(body.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
     }
 
@@ -161,7 +161,7 @@ public class OverlayService extends Service {
     public void onDestroy() {
         try { if (espCanvas != null) wm.removeView(espCanvas); } catch (Exception ignored) {}
         try { if (menu != null) wm.removeView(menu); } catch (Exception ignored) {}
-        CheatBridge.stop();
+        //CheatBridge.stop();
         RootShell.release();
         super.onDestroy();
     }
