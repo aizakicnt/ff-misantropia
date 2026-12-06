@@ -14,10 +14,8 @@ jobs:
         run: |
           sdkmanager "ndk;25.2.9519653" "cmake;3.22.1"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/25.2.9519653" >> $GITHUB_ENV
-      - name: Grant exec
-        run: chmod +x gradlew || true
-      - name: Build
-        run: ./gradlew assembleDebug --no-daemon || gradle assembleDebug --no-daemon
+      - name: Build with Gradle
+        run: gradle assembleDebug --no-daemon
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

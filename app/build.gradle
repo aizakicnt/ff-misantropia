@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'com.misantropia.ff'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.misantropia.ff"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0-MISANTROPIA"
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+        externalNativeBuild {
+            cmake {
+                cppFlags "-std=c++17 -O2 -fvisibility=hidden"
+                arguments "-DANDROID_STL=c++_shared"
+            }
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path "src/main/jni/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packagingOptions {
+        jniLibs { useLegacyPackaging = true }
+    }
+}

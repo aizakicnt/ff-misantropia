@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="300dp" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="@drawable/bg_panel">
+    <LinearLayout android:id="@+id/header" android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="8dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="MISANTROPIA • FF" android:textColor="#E63946" android:textSize="14sp" android:textStyle="bold"/>
+        <Button android:id="@+id/btnMin" android:layout_width="36dp" android:layout_height="36dp"
+            android:text="—" android:textColor="#8890A0" android:background="@android:color/transparent"/>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1A1A24"/>
+    <LinearLayout android:id="@+id/menuBody" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="14dp">
+        <TextView style="@style/SectionLabel" android:text="AIMBOT"/>
+        <LinearLayout style="@style/Row">
+            <TextView style="@style/RowLabel" android:text="Aimbot"/>
+            <Switch android:id="@+id/swAim" style="@style/Toggle"/>
+        </LinearLayout>
+        <TextView android:id="@+id/lblFov" style="@style/SliderLabel" android:text="FOV: 200"/>
+        <SeekBar android:id="@+id/sbFov" style="@style/Slider" android:max="499" android:progress="199"/>
+        <TextView android:id="@+id/lblSmooth" style="@style/SliderLabel" android:text="Smooth: 3"/>
+        <SeekBar android:id="@+id/sbSmooth" style="@style/Slider" android:max="14" android:progress="2"/>
+        <TextView style="@style/SectionLabel" android:text="ESP"/>
+        <LinearLayout style="@style/Row">
+            <TextView style="@style/RowLabel" android:text="ESP (Caixa/HP/Nome)"/>
+            <Switch android:id="@+id/swEsp" style="@style/Toggle"/>
+        </LinearLayout>
+        <TextView style="@style/SectionLabel" android:text="VISUAL"/>
+        <LinearLayout style="@style/Row">
+            <TextView style="@style/RowLabel" android:text="Wallhack"/>
+            <Switch android:id="@+id/swWall" style="@style/Toggle"/>
+        </LinearLayout>
+        <LinearLayout style="@style/Row">
+            <TextView style="@style/RowLabel" android:text="Unlock All"/>
+            <Switch android:id="@+id/swUnlock" style="@style/Toggle"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="14dp">
+            <Button android:id="@+id/btnStart" android:layout_width="0dp" android:layout_height="44dp"
+                android:layout_weight="1" android:text="INICIAR" android:textColor="#FFFFFF" android:backgroundTint="#2ECC71" android:layout_marginEnd="6dp"/>
+            <Button android:id="@+id/btnStop" android:layout_width="0dp" android:layout_height="44dp"
+                android:layout_weight="1" android:text="PARAR" android:textColor="#FFFFFF" android:backgroundTint="#E63946" android:layout_marginStart="6dp"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="feito por: EQUIPE MISANTROPIA" android:textColor="#4A5060"
+            android:textSize="10sp" android:gravity="center" android:layout_marginTop="10dp"/>
+    </LinearLayout>
+</LinearLayout>

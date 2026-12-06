@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(misantropia LANGUAGES CXX)
+add_library(misantropia SHARED cheat/cheat.cpp)
+target_include_directories(misantropia PRIVATE cheat)
+target_compile_options(misantropia PRIVATE -O2 -std=c++17 -fvisibility=hidden -Wno-unused-parameter)
+target_link_libraries(misantropia log android)
