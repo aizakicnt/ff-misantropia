@@ -56,10 +56,8 @@ public class OverlayService extends Service {
             dragHeader(menu, mlp);
             wireControls();
             
-            // CheatBridge.registerCanvas(espCanvas);
         } catch (Throwable t) {
             Toast.makeText(this, "ERRO NO MENU: " + t.toString(), Toast.LENGTH_LONG).show();
-            t.printStackTrace();
             stopSelf();
         }
     }
@@ -73,7 +71,7 @@ public class OverlayService extends Service {
             }
             Notification n = new Notification.Builder(this, CHANNEL)
                     .setContentTitle("EQUIPE MISANTROPIA")
-                    .setContentText("Cheat ativo")
+                    .setContentText("Menu ativo (Modo Teste)")
                     .setSmallIcon(android.R.drawable.ic_dialog_info)
                     .build();
             startForeground(1337, n);
@@ -124,58 +122,29 @@ public class OverlayService extends Service {
                 @Override public void onStopTrackingTouch(SeekBar s) {}
             });
 
-            swAim.setOnCheckedChangeListener((b, on) -> CheatBridge.setAimbot(on, sbFov.getProgress(), sbSmooth.getProgress() + 1));
-            swEsp.setOnCheckedChangeListener((b, on) -> CheatBridge.setEsp(on, true, true, true, true));
-            swWall.setOnCheckedChangeListener((b, on) -> CheatBridge.setWallhack(on));
-            swUnlock.setOnCheckedChangeListener((b, on) -> CheatBridge.setUnlock(on));
+            swAim.setOnCheckedChangeListener((b, on) -> { /* CheatBridge.setAimbot */ });
+            swEsp.setOnCheckedChangeListener((b, on) -> { /* CheatBridge.setEsp */ });
+            swWall.setOnCheckedChangeListener((b, on) -> { /* CheatBridge.setWallhack */ });
+            swUnlock.setOnCheckedChangeListener((b, on) -> { /* CheatBridge.setUnlock */ });
 
             btnStart.setOnClickListener(v -> {
-                if (!RootShell.acquire()) return;
-                RootShell.exec("setenforce 0");
-                int pid = findTargetPid();
-                if (pid > 0) CheatBridge.start("com.dts.freefireth", pid);
+                Toast.makeText(this, "MODO TESTE: Sem Root/C++", Toast.LENGTH_SHORT).show();
             });
-            btnStop.setOnClickListener(v -> { CheatBridge.stop(); RootShell.release(); });
+            
+            btnStop.setOnClickListener(v -> { 
+                stopSelf();
+            });
+            
             btnMin.setOnClickListener(v -> body.setVisibility(body.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
         } catch (Throwable t) {
             Toast.makeText(this, "ERRO NOS BOTOES: " + t.toString(), Toast.LENGTH_LONG).show();
         }
     }
 
-    private int findTargetPid() {
-        for (String pkg : new String[]{"com.dts.freefireth", "com.dts.freefiremax"}) {
-            int pid = readPid(pkg);
-            if (pid > 0) return pid;
-        }
-        return -1;
-    }
-
-    private int readPid(String pkg) {
-        try {
-            java.io.File f = new java.io.File("/proc");
-            for (java.io.File proc : f.listFiles()) {
-                if (!proc.getName().matches("\\d+")) continue;
-                try {
-                    java.io.FileReader fr = new java.io.FileReader(proc.getPath() + "/cmdline");
-                    char[] buf = new char[256];
-                    int n = fr.read(buf);
-                    fr.close();
-                    if (n > 0) {
-                        String name = new String(buf, 0, n).trim();
-                        if (name.equals(pkg)) return Integer.parseInt(proc.getName());
-                    }
-                } catch (Exception ignored) {}
-            }
-        } catch (Exception ignored) {}
-        return -1;
-    }
-
     @Override
     public void onDestroy() {
         try { if (espCanvas != null) wm.removeView(espCanvas); } catch (Exception ignored) {}
         try { if (menu != null) wm.removeView(menu); } catch (Exception ignored) {}
-        // CheatBridge.stop();
-        RootShell.release();
         super.onDestroy();
     }
     @Override public IBinder onBind(Intent i) { return null; }
