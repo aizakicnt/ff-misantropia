@@ -53,7 +53,12 @@ public class OverlayService extends Service {
         wm.addView(menu, mlp);
         dragHeader(menu, mlp);
         wireControls();
-        CheatBridge.registerCanvas(espCanvas);
+        
+        try {
+            CheatBridge.registerCanvas(espCanvas);
+        } catch (Throwable t) {
+            t.printStackTrace();
+        }
     }
 
     private void startForeground() {
@@ -63,7 +68,10 @@ public class OverlayService extends Service {
             nm.createNotificationChannel(ch);
         }
         Notification n = new Notification.Builder(this, CHANNEL)
-                .setContentTitle("EQUIPE MISANTROPIA").setContentText("Cheat ativo").build();
+                .setContentTitle("EQUIPE MISANTROPIA")
+                .setContentText("Cheat ativo")
+                .setSmallIcon(android.R.drawable.ic_dialog_info) // <-- Ícone obrigatório!
+                .build();
         startForeground(1337, n);
     }
 
